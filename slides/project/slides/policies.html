@@ -1,0 +1,19 @@
+<section id="policies" data-transition="fade">
+<p class="eyebrow">Method</p>
+<h2>Two policies, one difference</h2>
+<div class="row">
+<div class="card card-blue">
+<p class="tag tag-blue">MLP behaviour cloning</p>
+<h3>Predicts the 16-action chunk directly, trained with mean squared error.</h3>
+<p class="num num-blue">0.14 ms</p>
+<p class="small">per model call · 0.83M parameters</p>
+</div>
+<div class="card card-orange">
+<p class="tag tag-orange">Diffusion policy</p>
+<h3>Denoises the chunk from random noise with a 1-D U-Net: DDPM training, 10-step DDIM sampling.</h3>
+<p class="num num-orange">12 ms</p>
+<p class="small">per model call · 1.16M parameters</p>
+</div>
+</div>
+<aside>Same observations, same action chunk, same data, same replanning loop. Only the model class differs: regression versus denoising. Timing is on one CPU thread.</aside>
+</section>

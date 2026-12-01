@@ -1,0 +1,13 @@
+<section id="system" data-transition="fade">
+<p class="eyebrow">Method</p>
+<h2>How the system is built</h2>
+<div class="row-tight">
+<div class="step fade-in" style="--i:0"><p class="step-n">1</p><h3 class="step-t">Simulator</h3><p class="small">Panda arm in PyBullet through panda-gym. 1 to 4 cubes, 25 Hz control.</p></div>
+<div class="step fade-in" style="--i:1"><p class="step-n">2</p><h3 class="step-t">Demonstrations</h3><p class="small">3,000 episodes from a scripted expert: 495,000 control steps.</p></div>
+<div class="step fade-in" style="--i:2"><p class="step-n">3</p><h3 class="step-t">Two policies</h3><p class="small">MLP and diffusion, trained on the same data with the same inputs.</p></div>
+<div class="step fade-in" style="--i:3"><p class="step-n">4</p><h3 class="step-t">Replanning loop</h3><p class="small">Predict 16 actions, execute the first k, then plan again.</p></div>
+<div class="step fade-in" style="--i:4"><p class="step-n">5</p><h3 class="step-t">Evaluation</h3><p class="small">7,060 held-out episodes, plus a live drag-the-target demo.</p></div>
+</div>
+<p class="body note">Training data never contains a moving target. Adaptation comes only from replanning with the target in the observation.</p>
+<aside>Walk left to right. Stress the last line: the policies were never shown a correction during training. Multi-cube ordering is handled by a small rule-based sequencer, not learned.</aside>
+</section>

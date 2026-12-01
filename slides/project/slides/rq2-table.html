@@ -1,0 +1,14 @@
+<section id="rq2-table" data-transition="fade">
+<p class="eyebrow">Results · RQ2</p>
+<h2>The trade-off in numbers</h2>
+<table>
+<tr><th>Actions per plan (k)</th><th>Success</th><th>Reaction delay</th><th>Recovery time</th><th>Compute per episode</th></tr>
+<tr><td>1</td><td>99.4%</td><td>0 ms</td><td>1.10 s</td><td>873 ms</td></tr>
+<tr><td>2</td><td>99.7%</td><td>21 ms</td><td>1.21 s</td><td>471 ms</td></tr>
+<tr class="hl"><td>4</td><td>99.2%</td><td>61 ms</td><td>1.39 s</td><td>282 ms</td></tr>
+<tr><td>8</td><td>99.4%</td><td>120 ms</td><td>2.06 s</td><td>182 ms</td></tr>
+<tr><td>16</td><td>90.6%</td><td>324 ms</td><td>4.04 s</td><td>170 ms</td></tr>
+</table>
+<p class="body note">Diffusion policy. k = 4 is the sweet spot: the same success as k = 1 at a third of the compute.</p>
+<aside>Diffusion policy only. Compute is total model time per episode on one CPU thread. The highlighted row, k = 4, keeps success and cuts compute by two thirds.</aside>
+</section>

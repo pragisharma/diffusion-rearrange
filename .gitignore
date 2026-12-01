@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+# 61 MB of raw demonstrations: regenerate with `python -m scripts.collect`
+data/demos.npz
+results/eval_stdout.txt

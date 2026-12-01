@@ -1,0 +1,17 @@
+<section id="questions" class="q" data-transition="fade">
+<p class="eyebrow">Research questions</p>
+<h2>Two questions, two hypotheses</h2>
+<div class="row">
+<div class="card card-orange">
+<p class="tag tag-orange">RQ1 · Model</p>
+<h3>How well does a diffusion policy adapt to a target that moves mid-task, compared with an MLP behaviour-cloning model?</h3>
+<p class="small">Hypothesis: diffusion succeeds more often.</p>
+</div>
+<div class="card card-blue">
+<p class="tag tag-blue">RQ2 · Replanning</p>
+<h3>How does the number of actions executed per plan trade success against the cost of correcting?</h3>
+<p class="small">Hypothesis: replanning periodically beats finishing a set sequence, at the price of more model calls.</p>
+</div>
+</div>
+<aside>RQ1 is about the model class. RQ2 is about the execution loop: how many of the predicted actions to run before looking again.</aside>
+</section>

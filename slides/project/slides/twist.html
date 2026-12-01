@@ -1,0 +1,10 @@
+<section id="twist" class="dark" data-transition="fade">
+<p class="eyebrow">The twist</p>
+<h2>Slow reaction is not the main cause</h2>
+<div class="row">
+<div class="card"><p class="num num-blue">72.5%</p><p class="body">MLP success at k = 16 when the target never moves at all.</p></div>
+<div class="card"><p class="num num-orange">92.5%</p><p class="body">Diffusion success in the same no-correction control.</p></div>
+</div>
+<p class="body note">Long open-loop chunks are simply less precise. Discarding the plan the instant a target moves cuts the reaction delay to zero, yet success barely changes.</p>
+<aside>A control run with no correction shows most of the k = 16 drop happens anyway. Event-triggered replanning moved diffusion from 90.6% to 92.5% and the MLP from 50% to 52%: within noise.</aside>
+</section>

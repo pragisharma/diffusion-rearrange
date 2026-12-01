@@ -1,0 +1,9 @@
+torch>=2.2
+numpy
+pandas
+matplotlib
+tabulate
+gymnasium
+panda-gym==3.0.7
+fastapi
+uvicorn[standard]

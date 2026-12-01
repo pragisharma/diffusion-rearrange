@@ -1,0 +1,15 @@
+<section id="rq1" data-transition="fade">
+<p class="eyebrow">Results · RQ1</p>
+<h2>Diffusion holds up when the target moves</h2>
+<div class="row">
+<img class="fig-heat" src="/_blob/29dd9ef27c9e2ba6a694f3b67e2099d1" alt="Two heatmaps of success rate by correction timing and size. MLP: 90 to 100 percent while reaching or carrying, 52 to 88 percent after placing. Diffusion: 98 to 100 percent everywhere.">
+<div class="col">
+<p class="num num-orange">99.4%</p>
+<p class="small">Diffusion policy</p>
+<p class="num num-blue">87.2%</p>
+<p class="small">MLP behaviour cloning</p>
+</div>
+</div>
+<p class="small note">Success after one mid-task correction, replanning every 8 steps. 360 identical scene and correction pairs per policy, one cube.</p>
+<aside>At k = 8 the diffusion policy completes 99.4% of corrected tasks, the MLP 87.2%. The MLP’s weak row is corrections issued after the cube was already placed.</aside>
+</section>

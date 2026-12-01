@@ -1,0 +1,60 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-16T20:16:07Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Correctable Rearrangement with a Diffusion Policy",
+ "order": [
+  "cover",
+  "problem",
+  "questions",
+  "system",
+  "policies",
+  "demo",
+  "rq1",
+  "rq1-detail",
+  "rq2",
+  "rq2-table",
+  "twist",
+  "caveats",
+  "takeaway"
+ ],
+ "cover": "cover",
+ "sections": {
+  "intro": {
+   "description": "The problem of mid-task corrections and the two research questions.",
+   "start": "cover"
+  },
+  "method": {
+   "description": "How the simulator, demonstrations, policies and demo fit together.",
+   "start": "system"
+  },
+  "results": {
+   "description": "What the experiments found for both research questions.",
+   "start": "rq1"
+  },
+  "close": {
+   "description": "Limits of the study and the takeaway.",
+   "start": "caveats"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}
