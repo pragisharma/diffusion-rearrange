@@ -5,8 +5,6 @@ target marker with your cursor and the policy adapts without retraining. The pro
 **diffusion policy** against an **MLP behaviour-cloning** baseline, and measures how the
 replanning rate trades success against compute.
 
-SAAS Data Foundations FA26 final project (Pragya Sharma).
-
 ## Research questions and short answers
 
 All numbers below are closed-loop simulation rollouts on held-out scenes
