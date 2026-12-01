@@ -218,3 +218,7 @@ Design choices worth knowing:
 - Chi et al., *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion* (2023), arXiv:2303.04137
 - Ho et al., *Denoising Diffusion Probabilistic Models* (2020), arXiv:2006.11239
 - Gallouédec et al., *panda-gym* — https://github.com/qgallouedec/panda-gym
+
+## Inspiration
+- https://jean-baptistebouvier.github.io/assets/blog_posts/diffusion/
+- https://joonghyuk.com/motionstream-web/#bibtex 
