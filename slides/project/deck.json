@@ -18,12 +18,17 @@
   "questions",
   "system",
   "policies",
+  "diffusion-how",
   "demo",
   "rq1",
   "rq1-detail",
   "rq2",
   "rq2-table",
   "twist",
+  "why-size",
+  "why-soft",
+  "data-gaps",
+  "dagger",
   "caveats",
   "takeaway"
  ],
@@ -44,6 +49,10 @@
   "close": {
    "description": "Limits of the study and the takeaway.",
    "start": "caveats"
+  },
+  "why": {
+   "description": "Ablations on why diffusion beats the MLP, what is in the data, and DAgger as an alternative to behaviour cloning.",
+   "start": "why-size"
   }
  },
  "faces": {

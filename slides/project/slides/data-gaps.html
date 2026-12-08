@@ -1,0 +1,11 @@
+<section id="data-gaps" class="dark" data-transition="fade">
+<p class="eyebrow">What is in the data</p>
+<h2>Correction demos help diffusion and hurt the MLP</h2>
+<div class="row">
+<div class="card"><p class="num num-blue">113</p><p class="body">of 6,213 releases in the original demos are followed by the cube needing to move again. Corrections after placing were barely in the data.</p></div>
+<div class="card"><p class="num num-blue">87 → 67%</p><p class="body">MLP success at k = 8 when half of its 3,000 training demos include a mid-task target move.</p></div>
+<div class="card"><p class="num num-orange">99 → 99%</p><p class="body">Diffusion on the same new data.</p></div>
+</div>
+<p class="body note">New demos make the same state mean "let go" in one episode and "hold on" in another. The MLP averages them and hovers without releasing; diffusion picks one.</p>
+<aside>Expert demos: 3,000 episodes, 21 failures (all at the highest injected noise), re-grasps in 17% of high-noise episodes. Recoveries exist, but only from the expert's own slips. After adding correction demos, 16 of the MLP's 17 static failures at k = 8 were "holding the cube on target, never let go".</aside>
+</section>

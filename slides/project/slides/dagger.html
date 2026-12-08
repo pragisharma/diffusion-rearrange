@@ -1,0 +1,13 @@
+<section id="dagger" data-transition="fade">
+<p class="eyebrow">Beyond behaviour cloning</p>
+<h2>DAgger: let the MLP drive, let the expert correct</h2>
+<div class="row">
+<img class="fig-dag" src="/_blob/ed25aa8935ffeb8dd35d170bd9e04605" alt="Grouped bar chart of success after a correction at k = 4, 8 and 16. MLP 98, 87, 50. MLP with one DAgger round 99, 96, 94. Two rounds 100, 100, 97. Diffusion 99, 99, 91.">
+<div class="col">
+<p class="body">The MLP practises with target moves; at the states it reaches, the expert says what it should have done. Retrain, repeat.</p>
+<p class="body">Two rounds: <b>97%</b> at k = 16, above diffusion, with the cheap 0.83M MLP.</p>
+<p class="small">Its plans are still soft. It just learned to recover from where they lead.</p>
+</div>
+</div>
+<aside>DAgger (Ross et al., 2011) fixes behaviour cloning's core problem: the learner only ever saw the expert's states, never its own mistakes. Caveats: it needs an expert that can label any state on demand (free here because the expert is a program, expensive with humans), and its practice runs included corrections like the test ones, while diffusion never saw a correction. 85,000 extra labelled states over three rounds; round 3 did not improve on round 2.</aside>
+</section>

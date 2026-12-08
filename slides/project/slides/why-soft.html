@@ -1,0 +1,7 @@
+<section id="why-soft" data-transition="fade">
+<p class="eyebrow">Why diffusion wins · 2</p>
+<h2>Regression plans go soft further ahead</h2>
+<img class="fig-soft" src="/_blob/4f1a29dee5ae65dd95cda86477c69452" alt="Two line charts over the 16 steps of a plan. MLP planned speed falls from 99 to 82 percent of the expert's and its undecided gripper commands rise from 7 to 25 percent. Diffusion stays near 96 percent speed and 7 percent undecided, like the expert.">
+<p class="body note">The further ahead, the more futures are plausible, and a squared-error model outputs their average: slower motion, a half-open gripper. At k = 16 the robot executes that soft tail, misses grasps, and fails.</p>
+<aside>6,000 validation states the models never trained on. Step 1 is fine for everyone, which is why every policy works when replanning each step. MLP failures at k = 16: 24 of 26 never grasped the cube, closing the gripper about six times in the wrong place. Diffusion plans match the expert's decisiveness all the way out.</aside>
+</section>

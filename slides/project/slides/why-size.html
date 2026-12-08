@@ -1,0 +1,13 @@
+<section id="why-size" data-transition="fade">
+<p class="eyebrow">Why diffusion wins · 1</p>
+<h2>It is not just a bigger model</h2>
+<div class="row">
+<img class="fig-abl" src="/_blob/621b5c4e77aa69262df48ffd28eaae64" alt="Bar chart of success after a correction at k = 16. MLP 0.83M 50 percent, size-matched MLP 63, four times larger MLP 77, U-Net without diffusion 76, diffusion 91.">
+<div class="col">
+<p class="body">Same size, MLP vs U-Net: <b>+13 points</b> from shaping the plan over time.</p>
+<p class="body">Same U-Net, regression vs denoising: <b>+15 points</b> from the diffusion objective.</p>
+<p class="small">A 4x larger MLP still trails diffusion by 14 points.</p>
+</div>
+</div>
+<aside>Ablations, all on the same 360 corrected scenes with 16 actions per plan. The U-Net without diffusion is the identical network trained to output the plan in one shot with squared error. Each ingredient helps; diffusion needs both.</aside>
+</section>

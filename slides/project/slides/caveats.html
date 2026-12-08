@@ -3,9 +3,9 @@
 <h2>What this does not show</h2>
 <div class="grid2">
 <div class="card"><h3>The MLP is about 90 times cheaper</h3><p class="small">per call, and just as successful when replanning every few steps.</p></div>
-<div class="card"><h3>One scripted expert</h3><p class="small">made every demonstration, so there is little real multi-modality for diffusion to exploit.</p></div>
+<div class="card"><h3>One scripted expert</h3><p class="small">made every demonstration. Adding correction demos created ambiguity, and that is exactly where the MLP broke.</p></div>
 <div class="card"><h3>State-based, simulation only.</h3><p class="small">No camera images and no real robot.</p></div>
 <div class="card"><h3>40 scenes per condition.</h3><p class="small">Differences of a few points are within noise.</p></div>
 </div>
-<aside>Be upfront: the diffusion advantage is robustness at longer horizons, not a blanket win. Also, the policies were retrained once and both versions were judged on the same test scenes.</aside>
+<aside>Be upfront: the diffusion advantage is robustness at longer horizons, not a blanket win. DAgger only works because the expert is a program that can label any state. Also, the policies were retrained once and both versions were judged on the same test scenes.</aside>
 </section>

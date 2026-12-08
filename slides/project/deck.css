@@ -54,3 +54,6 @@ table { width:100%; font-size:38px; color:#0F1620; margin-top:48px; }
 .accent .statement { font-size:88px; }
 .accent .body { color:#0F1620; font-size:36px; }
 .accent .stack { margin-top:96px; }
+.fig-abl { width:1000px; height:560px; object-fit:contain; }
+.fig-soft { width:1664px; height:520px; object-fit:contain; margin-top:40px; }
+.fig-dag { width:1000px; height:528px; object-fit:contain; }

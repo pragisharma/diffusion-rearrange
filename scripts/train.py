@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from rearrange.models import HORIZON, OBS_HORIZON, DiffusionPolicy, MLPPolicy
+from rearrange.models import HORIZON, OBS_HORIZON, build_policy
 
 
 def build_windows(d, episodes: np.ndarray):
@@ -38,7 +38,11 @@ def build_windows(d, episodes: np.ndarray):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["mlp", "diffusion"], required=True)
+    ap.add_argument("--model", choices=["mlp", "diffusion", "unet_bc"], required=True)
+    ap.add_argument("--name", default=None, help="checkpoint name (default: the model kind)")
+    ap.add_argument("--hidden", type=int, default=512, help="MLP width")
+    ap.add_argument("--depth", type=int, default=4, help="MLP hidden layers")
+    ap.add_argument("--extra-data", nargs="*", default=[], help="more dataset folders to train on (e.g. DAgger rounds)")
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -58,10 +62,20 @@ def main():
     act_all = torch.from_numpy(d["act"]).float()
     tr_o, tr_a = build_windows(d, eps[eps.split == "train"].episode.values)
     va_o, va_a = build_windows(d, eps[eps.split == "val"].episode.values)
+    base_o, base_a = tr_o, tr_a
+    for extra in a.extra_data:  # DAgger rounds: (obs history, expert action chunk) pairs, already windowed
+        x = np.load(f"{extra}/dagger.npz")
+        n_new, o0, a0 = len(x["obs_hist"]), len(obs_all), len(act_all)
+        obs_all = torch.cat([obs_all, torch.from_numpy(x["obs_hist"].reshape(-1, x["obs_hist"].shape[-1])).float()])
+        act_all = torch.cat([act_all, torch.from_numpy(x["act_chunk"].reshape(-1, x["act_chunk"].shape[-1])).float()])
+        tr_o = np.concatenate([tr_o, o0 + np.arange(n_new * OBS_HORIZON).reshape(n_new, OBS_HORIZON)])
+        tr_a = np.concatenate([tr_a, a0 + np.arange(n_new * HORIZON).reshape(n_new, HORIZON)])
+        print(f"  + {n_new} DAgger windows from {extra}")
     print(f"{a.model}: {len(tr_o)} train windows, {len(va_o)} val windows, device {a.device}")
 
-    model = MLPPolicy() if a.model == "mlp" else DiffusionPolicy()
-    model.norm.fit(obs_all[np.unique(tr_o)], act_all[np.unique(tr_a)])
+    config = dict(hidden=a.hidden, depth=a.depth) if a.model == "mlp" else {}
+    model = build_policy(a.model, **config)
+    model.norm.fit(obs_all[np.unique(base_o)], act_all[np.unique(base_a)])
     model.to(a.device)
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     obs_dev, act_dev = obs_all.to(a.device), act_all.to(a.device)
@@ -99,9 +113,10 @@ def main():
         print(json.dumps(log[-1]), flush=True)
 
     n_params = sum(p.numel() for p in model.parameters())
-    torch.save({"kind": a.model, "state_dict": ema.cpu().state_dict(), "params": n_params}, f"{a.out}/{a.model}.pt")
-    pd.DataFrame(log).assign(model=a.model, params=n_params).to_csv(f"{a.out}/{a.model}_log.csv", index=False)
-    print(f"saved {a.out}/{a.model}.pt ({n_params / 1e6:.2f}M params, {time.time() - t0:.0f}s)")
+    name = a.name or a.model
+    torch.save({"kind": a.model, "config": config, "state_dict": ema.cpu().state_dict(), "params": n_params}, f"{a.out}/{name}.pt")
+    pd.DataFrame(log).assign(model=name, params=n_params).to_csv(f"{a.out}/{name}_log.csv", index=False)
+    print(f"saved {a.out}/{name}.pt ({n_params / 1e6:.2f}M params, {time.time() - t0:.0f}s)")
 
 
 if __name__ == "__main__":

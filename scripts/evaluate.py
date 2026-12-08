@@ -50,8 +50,9 @@ def run_episode(job: dict) -> dict:
     if "ENV" not in globals():
         torch.set_num_threads(1)
         ENV = RearrangeEnv(1)
-        POLICIES = {"expert": "expert", "mlp": load_policy("checkpoints/mlp.pt"),
-                    "diffusion": load_policy("checkpoints/diffusion.pt")}
+        POLICIES = {"expert": "expert"}
+    if job["policy"] not in POLICIES:  # any checkpoints/<name>.pt, loaded once per worker
+        POLICIES[job["policy"]] = load_policy(f"checkpoints/{job['policy']}.pt")
     env, n, seed = ENV, job["n"], job["seed"]
     env.reset(n, seed=seed)
     rng = np.random.default_rng(seed + 7919)
@@ -116,8 +117,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=40, help="scenes per condition in experiment B")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--variants", nargs="*", help="only run the correction (B) and control (S) experiments for these "
+                    "checkpoints, at k = 4, 8, 16; writes results/eval_variants.csv")
     a = ap.parse_args()
     base = dict(k=8, event=False, phase=None, dist=0.0)
+    if a.variants:
+        jobs = [dict(base, exp="B", policy=pol, k=k, n=1, seed=60_000 + i, phase=ph, dist=dist)
+                for pol in a.variants for k in (4, 8, 16) for ph in PHASES for dist in DISTS for i in range(a.seeds)]
+        jobs += [dict(base, exp="S", policy=pol, k=k, n=1, seed=60_000 + i)
+                 for pol in a.variants for k in (4, 8, 16) for i in range(a.seeds)]
+        print(f"{len(jobs)} episodes on {a.workers} workers")
+        with mp.get_context("spawn").Pool(a.workers) as pool:
+            df = pd.DataFrame(pool.map(run_episode, jobs, chunksize=4))
+        out = "results/eval_variants.csv"
+        if os.path.exists(out):  # keep earlier variants' rows, replace re-run ones
+            old = pd.read_csv(out)
+            df = pd.concat([old[~old.policy.isin(a.variants)], df])
+        df.to_csv(out, index=False)
+        print(df.groupby(["exp", "policy", "k"]).success.mean().unstack().round(3))
+        return
     jobs = []
     for pol in ("expert", "mlp", "diffusion"):
         for n in (1, 2, 3):

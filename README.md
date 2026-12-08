@@ -74,6 +74,51 @@ It depends on how often the policy replans.
 - **Task difficulty:** travel distance only weakly predicts episode length in the demonstrations
   (r = 0.2); see `results/figures/eda_difficulty.png`.
 
+## Why does diffusion beat the MLP? (follow-up experiments)
+
+Full tables: [results/variants.md](results/variants.md), [results/why_horizon.md](results/why_horizon.md),
+[results/dataset_analysis.md](results/dataset_analysis.md). How the diffusion policy works, step by step:
+[results/diffusion_explained.md](results/diffusion_explained.md).
+
+Success after a mid-task correction (360 identical scenes per model):
+
+| Model | Params | k = 8 | k = 16 |
+|---|---:|---:|---:|
+| MLP | 0.83M | 87.2% | 50.0% |
+| MLP, size-matched | 1.14M | 84.2% | 62.8% |
+| MLP, 4x larger | 4.29M | 95.8% | 76.9% |
+| U-Net trained like the MLP (no diffusion) | 1.16M | 92.5% | 76.1% |
+| **Diffusion** | 1.16M | **99.4%** | **90.6%** |
+| MLP trained on demos with corrections | 0.83M | 66.7% | 66.9% |
+| Diffusion trained on demos with corrections | 1.16M | 99.2% | 87.5% |
+| **MLP + DAgger, 2 rounds** | 0.83M | **100%** | **96.7%** |
+
+- **Not just size.** At equal size, the U-Net architecture adds ~13 points and the diffusion
+  objective another ~15. A 4x larger MLP still trails diffusion.
+- **Regression plans go soft further ahead.** On unseen validation states, by step 16 of a plan the
+  MLP moves at ~82% of the expert's speed and its gripper command is undecided (between open and
+  close) 22-25% of the time; diffusion stays at ~96% speed and ~7% undecided, like the expert.
+  Squared error averages the plausible futures, and they spread out the further ahead you look.
+  At k = 16 the robot executes that soft tail; 24 of the MLP's 26 static failures were missed grasps.
+- **Ambiguous data breaks the MLP.** The original demos almost never show a placed cube needing
+  to move again (113 of 6,213 releases). Adding demos with mid-task target moves makes the same
+  state mean "let go" or "hold on"; the MLP then hovers without releasing (k = 8: 87% to 67%),
+  diffusion is unaffected.
+- **Beyond behaviour cloning: DAgger** (`scripts/dagger.py`). The MLP drives, the scripted expert
+  labels the states it reaches (simulator save/restore), retrain. Two rounds lift the plain MLP
+  above diffusion. Its plans are still soft; it learned to recover from where they lead. This needs
+  an expert that can label any state on demand, which is free here only because the expert is a
+  program, and its practice runs included corrections like the test ones.
+
+```bash
+python -m scripts.analyze_dataset                                   # what is in the demos
+python -m scripts.collect --episodes 3000 --corrections 0.5 --out data_corr
+python -m scripts.train --model unet_bc --batch 1024 --epochs 30    # also: --hidden/--depth, --data, --name
+python -m scripts.dagger --rounds 3 --episodes 400
+python -m scripts.evaluate --variants mlp_1m mlp_4m unet_bc mlp_dagger2
+python -m scripts.why_horizon && python -m scripts.report_variants
+```
+
 ## Run the interactive demo
 
 ```bash
@@ -147,7 +192,6 @@ Design choices worth knowing:
 - The first version of the policies (coarser observations, half the data) was noticeably worse
   (3-cube success ~80%). The reported numbers are from the second and final version; the test
   scenes were also used to judge the first version, so they are not a perfectly untouched test set.
-- Not yet done from the proposal: the slide presentation.
 
 ## References
 

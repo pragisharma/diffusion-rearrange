@@ -6,3 +6,7 @@ __pycache__/
 # 61 MB of raw demonstrations: regenerate with `python -m scripts.collect`
 data/demos.npz
 results/eval_stdout.txt
+data_corr/demos.npz
+data_dagger/
+logs/
+.server_logs/

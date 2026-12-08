@@ -186,8 +186,38 @@ class DiffusionPolicy(nn.Module):
         return self.norm.unact(x).clamp(-1, 1)
 
 
+class UNetBCPolicy(nn.Module):
+    """Ablation: the diffusion policy's exact U-Net, trained by plain regression (MSE),
+    one forward pass, no noise and no denoising. Separates 'architecture' from 'diffusion'."""
+    name = "unet_bc"
+
+    def __init__(self):
+        super().__init__()
+        self.norm = Normalizer()
+        self.net = UNet1D()
+
+    def forward(self, cond):
+        x = torch.zeros((cond.shape[0], HORIZON, ACT_DIM), device=cond.device)
+        return self.net(x, torch.zeros(cond.shape[0], dtype=torch.long, device=cond.device), cond)
+
+    def loss(self, obs, act):
+        return F.mse_loss(self(self.norm.obs(obs)), self.norm.act(act))
+
+    @torch.no_grad()
+    def predict(self, obs, **_):
+        return self.norm.unact(self(self.norm.obs(obs))).clamp(-1, 1)
+
+
+def build_policy(kind: str, **config):
+    if kind == "mlp":
+        return MLPPolicy(**config)
+    if kind == "unet_bc":
+        return UNetBCPolicy()
+    return DiffusionPolicy()
+
+
 def load_policy(path: str):
     ckpt = torch.load(path, map_location="cpu", weights_only=True)
-    model = MLPPolicy() if ckpt["kind"] == "mlp" else DiffusionPolicy()
+    model = build_policy(ckpt["kind"], **ckpt.get("config", {}))
     model.load_state_dict(ckpt["state_dict"])
     return model.eval()

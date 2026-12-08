@@ -1,0 +1,18 @@
+<section id="diffusion-how" data-transition="fade">
+<p class="eyebrow">Method · How diffusion plans</p>
+<h2>Start from noise, clean it up ten times</h2>
+<div class="row">
+<div class="card card-orange">
+<p class="tag tag-orange">Training</p>
+<p class="body">Take an expert plan of 16 actions. Bury it under a random amount of noise.</p>
+<p class="body">The U-Net sees the noisy plan, the noise level and the robot's observation, and guesses the noise that was added.</p>
+</div>
+<div class="card card-orange">
+<p class="tag tag-orange">Acting</p>
+<p class="body">Start from a plan of pure noise. Ask the network which part is noise, remove some, repeat 10 times.</p>
+<p class="body">Out comes one specific plan, not the average of all the plans the expert might have made.</p>
+</div>
+</div>
+<p class="small note">The observation steers every layer of the U-Net (FiLM: a learned scale and shift per channel). The U-Net convolves over time, so neighbouring actions are shaped together.</p>
+<aside>Analogy: the MLP answers "what is the average of everything the expert might do here?" Diffusion answers "show me one thing the expert would do here." Early denoising steps settle coarse choices like direction and when to grasp; later steps refine. Ten network calls per plan is why it costs 12 ms instead of 0.14 ms.</aside>
+</section>
