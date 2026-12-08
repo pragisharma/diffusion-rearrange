@@ -10,3 +10,5 @@ data_corr/demos.npz
 data_dagger/
 logs/
 .server_logs/
+public/
+site/test/reference.json

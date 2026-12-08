@@ -134,6 +134,32 @@ Then open http://localhost:8765.
   and recovery time after your last correction. The same events are printed to the terminal.
 - The orange line is the hand path the policy currently plans to follow.
 
+## Publish the demo on the web (GitHub Pages)
+
+The demo also runs entirely in the browser, with no Python server, so it can be hosted on GitHub
+Pages for free. The trained networks run in JavaScript (`site/policy.js`, checked against PyTorch),
+and a light kinematic stand-in replaces PyBullet (`site/sim.js`): the hand follows each command
+with the lag measured in the demonstrations, fingers stop on a cube, a held cube moves with the
+hand. Cubes do not tip or slide, so it is a little more forgiving than the real simulator. In that
+browser world, 20 scenes each at `k = 8`: expert 100%, diffusion 100%, MLP 80 to 85% on static
+tasks and 45% when the target moves after placing (`node site/eval.mjs 20 8`).
+
+1. **Build the files to publish:** `python -m scripts.build_web`. This creates a `public` folder
+   (about 19 MB: page, models, robot meshes, three.js).
+2. **Create a repository** on GitHub, for example `rearrange-demo`, choose **Public**, turn on
+   **Add README**, and click **Create repository**.
+3. **Upload your files.** On the repository's page, open **Add file** > **Upload files** and drag in
+   everything *inside* `public` (the files and the `meshes`, `models` and `vendor` folders, not the
+   `public` folder itself). Choose **Commit directly to the main branch** and **Commit changes**.
+4. **Turn on GitHub Pages:** **Settings** > **Pages** > **Build and deployment**: Source **Deploy from
+   a branch**, Branch `main`, folder `/ (root)`, **Save**.
+
+After a few minutes it is live at `https://<your-username>.github.io/rearrange-demo/`. To publish
+a new version, run `python -m scripts.build_web` again and upload the files again.
+
+To check the JavaScript against PyTorch and PyBullet: `python -m scripts.build_web --tests && node site/test.mjs`.
+To try the page locally: `python -m http.server 8770 --directory public`, then open http://localhost:8770.
+
 ## Run it from VS Code
 
 1. Open this folder in VS Code and install the recommended Python extension when asked.
