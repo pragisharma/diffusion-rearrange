@@ -5,9 +5,9 @@ import { policyFromBuffers } from './policy.js';
 import { Panda } from './robot.js';
 
 const ref = JSON.parse(readFileSync(new URL('./test/reference.json', import.meta.url)));
-const robot = JSON.parse(readFileSync(new URL('../public/robot.json', import.meta.url)));
-const load = (n) => policyFromBuffers(JSON.parse(readFileSync(new URL(`../public/models/${n}.json`, import.meta.url))),
-  readFileSync(new URL(`../public/models/${n}.bin`, import.meta.url)).buffer.slice(0));
+const robot = JSON.parse(readFileSync(new URL('../docs/robot.json', import.meta.url)));
+const load = (n) => policyFromBuffers(JSON.parse(readFileSync(new URL(`../docs/models/${n}.json`, import.meta.url))),
+  readFileSync(new URL(`../docs/models/${n}.bin`, import.meta.url)).buffer.slice(0));
 const maxDiff = (a, b) => Math.max(...a.flat().map((v, i) => Math.abs(v - b.flat()[i])));
 let ok = true;
 const check = (name, d, tol) => { const pass = d < tol; ok &&= pass; console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}: max diff ${d.toExponential(2)}`); };

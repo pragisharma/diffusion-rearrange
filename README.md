@@ -144,21 +144,17 @@ hand. Cubes do not tip or slide, so it is a little more forgiving than the real 
 browser world, 20 scenes each at `k = 8`: expert 100%, diffusion 100%, MLP 80 to 85% on static
 tasks and 45% when the target moves after placing (`node site/eval.mjs 20 8`).
 
-1. **Build the files to publish:** `python -m scripts.build_web`. This creates a `public` folder
-   (about 19 MB: page, models, robot meshes, three.js).
-2. **Create a repository** on GitHub, for example `rearrange-demo`, choose **Public**, turn on
-   **Add README**, and click **Create repository**.
-3. **Upload your files.** On the repository's page, open **Add file** > **Upload files** and drag in
-   everything *inside* `public` (the files and the `meshes`, `models` and `vendor` folders, not the
-   `public` folder itself). Choose **Commit directly to the main branch** and **Commit changes**.
-4. **Turn on GitHub Pages:** **Settings** > **Pages** > **Build and deployment**: Source **Deploy from
-   a branch**, Branch `main`, folder `/ (root)`, **Save**.
+1. **Build the site:** `.venv/bin/python -m scripts.build_web`. This writes the `docs` folder
+   (about 19 MB: page, models, robot meshes, three.js). Commit and push it.
+2. **Turn on GitHub Pages:** on the repository page, **Settings** > **Pages** > **Build and
+   deployment**: Source **Deploy from a branch**, Branch `main`, folder `/docs`, **Save**.
+   (On a free account the repository must be public for Pages to work.)
 
-After a few minutes it is live at `https://<your-username>.github.io/rearrange-demo/`. To publish
-a new version, run `python -m scripts.build_web` again and upload the files again.
+After a few minutes it is live at https://pragisharma.github.io/diffusion-rearrange/. To publish a
+new version, run the build again, commit and push.
 
 To check the JavaScript against PyTorch and PyBullet: `python -m scripts.build_web --tests && node site/test.mjs`.
-To try the page locally: `python -m http.server 8770 --directory public`, then open http://localhost:8770.
+To try the page locally: `.venv/bin/python -m http.server 8770 --directory docs`, then open http://localhost:8770.
 
 ## Run it from VS Code
 

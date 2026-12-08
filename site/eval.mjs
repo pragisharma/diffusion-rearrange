@@ -4,8 +4,8 @@ import { policyFromBuffers } from './policy.js';
 import { World, Runner, allPlaced, errors, isHolding, rng } from './sim.js';
 
 const N = +(process.argv[2] || 30), K = +(process.argv[3] || 8);
-const load = (n) => policyFromBuffers(JSON.parse(readFileSync(new URL(`../public/models/${n}.json`, import.meta.url))),
-  readFileSync(new URL(`../public/models/${n}.bin`, import.meta.url)).buffer.slice(0));
+const load = (n) => policyFromBuffers(JSON.parse(readFileSync(new URL(`../docs/models/${n}.json`, import.meta.url))),
+  readFileSync(new URL(`../docs/models/${n}.bin`, import.meta.url)).buffer.slice(0));
 const policies = { expert: 'expert', mlp: load('mlp'), diffusion: load('diffusion') };
 
 function episode(pol, n, seed, corr) {

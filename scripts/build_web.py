@@ -1,6 +1,7 @@
-"""Build the static, browser-only version of the demo into public/.
+"""Build the static, browser-only version of the demo into docs/ (served by GitHub Pages).
 
-    python -m scripts.build_web            # then upload the CONTENTS of public/ (see README)
+    python -m scripts.build_web            # then commit and push docs/ (see README)
+    python -m scripts.build_web --out public   # or build elsewhere, e.g. to upload by hand
     python -m scripts.build_web --tests    # also write reference data for `node site/test.mjs`
 
 Everything runs in the visitor's browser: the trained MLP and diffusion networks (weights
@@ -24,7 +25,6 @@ from rearrange.models import load_policy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PANDA = os.path.join(pybullet_data.getDataPath(), "franka_panda")
-OUT = os.path.join(ROOT, "public")
 
 
 def export_robot() -> dict:
@@ -120,7 +120,10 @@ def reference_tests(robot: dict, path: str) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tests", action="store_true")
+    ap.add_argument("--out", default="docs", help="output folder (GitHub Pages serves /docs)")
     a = ap.parse_args()
+    global OUT
+    OUT = os.path.join(ROOT, a.out)
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     for sub in ("models", "meshes"):
@@ -146,7 +149,7 @@ def main():
     if a.tests:
         reference_tests(robot, os.path.join(ROOT, "site", "test", "reference.json"))
     size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
-    print(f"public/ ready: {size / 1e6:.1f} MB; models {models}")
+    print(f"{a.out}/ ready: {size / 1e6:.1f} MB; models {models}")
 
 
 if __name__ == "__main__":
